@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veyonta</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <style>
+      /* SAFETY: ensure page/container full width */
+      html,
+      body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Core fixes */
+      .mySwiper {
+        width: 100% !important;
+      }
+      .mySwiper .swiper-wrapper {
+        display: flex !important; /* force flex layout */
+        align-items: stretch !important;
+      }
+      .mySwiper .swiper-slide {
+        flex: 0 0 100% !important; /* make each slide exactly 100% */
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Ensure inner content fills slide */
+      .slide-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+      .slide-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* optional: see outlines to debug (remove in production) */
+      /* .mySwiper, .swiper-slide { outline: 1px dashed rgba(255,0,0,0.1); } */
+    </style>
+  </head>
+  <body class="bg-black">
+    <!-- navbar -->
+    <nav class="bg-gray-900 fixed w-full z-20 top-0 start-0">
+      <div
+        class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-6"
+      >
+        <a
+          href="https://flowbite.com/"
+          class="flex items-center space-x-3 rtl:space-x-reverse lg:ml-[20px]"
+        >
+          <img src="./icon.png" class="h-7" alt="Flowbite Logo" />
+          <span
+            class="self-center text-xl text-heading font-semibold whitespace-nowrap text-white"
+            >Meserati Levante</span
+          >
+        </a>
+        <button
+          data-collapse-toggle="navbar-default"
+          type="button"
+          class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+          aria-controls="navbar-default"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Open main menu</span>
+          <svg
+            class="w-6 h-6"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="2"
+              d="M5 7h14M5 12h14M5 17h14"
+            />
+          </svg>
+        </button>
+        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+          <ul
+            class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary lg:mr-[20px]"
+          >
+            <li>
+              <a
+                href="#"
+                class="block py-2 px-3 text-red-500 bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0 hover:underline text-red-500 decoration-red-500 hover:text-white"
+                aria-current="page"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0 hover:underline text-white decoration-white hover:text-red-500"
+                aria-current="page"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0 hover:underline text-white decoration-white hover:text-red-500"
+                >Services</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0 hover:underline text-white decoration-white hover:text-red-500"
+                >Pricing</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0 hover:underline text-white decoration-white hover:text-red-500"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- hero swiper -->
+
+    <div class="w-full mt-[75px]">
+      <div class="swiper mySwiper w-full h-[400px] md:h-[500px] relative">
+        <div class="swiper-wrapper">
+          <!-- SLIDE 1 -->
+          <div class="swiper-slide relative w-full h-full">
+            <img
+              src="./sliderhero1.jpg"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute top-10 left-[100px] text-white mt-[150px]">
+              <p class="text-1xl mb-2">introducing the all-new mesarati</p>
+              <p class="text-lg mb-4 mt-[20px]">
+                A futuristic concept coupe that represents the bold future of
+                Maserati.
+              </p>
+              <h1 class="text-2xl lg:text-7xl font-bold mt-[20px]">MCPURA</h1>
+            </div>
+          </div>
+
+          <!-- SLIDE 2 -->
+          <div class="swiper-slide relative w-full h-full">
+            <img
+              src="./sliderhero2.jpg"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute top-10 left-[100px] text-white mt-[150px]">
+              <p class="text-lg mb-4 mt-[20px]">
+                MASERATI AND MARCHESHI ANTINORI PRESENT
+              </p>
+              <h1 class="text-2xl lg:text-7xl font-bold mt-[20px]">GRECALE TRIBOTOIL</h1>
+              <h1 class="text-2xl lg:text-7xl font-bold mt-[20px]">BRUCIATO</h1>
+            </div>
+          </div>
+
+          <!-- SLIDE 3 -->
+          <div class="swiper-slide relative w-full h-full">
+            <img
+              src="./sliderhero3.jpg"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute top-10 left-[100px] text-white mt-[150px]">
+              <p class="text-lg mb-4 mt-[20px]">
+                MASERATI AND MARCHESHI ANTINORI PRESENT
+              </p>
+              <h1 class="text-2xl lg:text-7xl font-bold mt-[20px]">GRECALE FOLGORE</h1>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation: correct place -->
+        <div class="swiper-button-next text-white"></div>
+        <div class="swiper-button-prev text-white"></div>
+      </div>
+    </div>
+
+    <!-- hero -->
+    <section class="text-gray-600 body-font">
+      <div
+        class="container mx-auto flex px-5 py-24 items-center justify-center flex-col lg:py-[100px]"
+      >
+        <h1
+          class="title-font sm:text-5xl text-[20px] mb-4 font-medium text-white mt-[20px]"
+        >
+          Elevate Your Driving Experience
+        </h1>
+        <h3 class="text-red-500 mt-[10px]">Veyonta Levante</h3>
+        <p class="text-white mt-4">
+          ⚡ Pure Electric Excellence — Crafted for Prestige, Power &
+          Perfection.
+        </p>
+    
+
+        <!-- hero img -->
+
+      <div class="flex justify-center">
+            <img
+          src="./h1-removebg-preview.png"
+          alt="hero"
+          class="lg:w-2/8 md:w-3/6 w-5/6 object-cover object-center shadow-[0_10px_20px_-10px_rgba(252,63,49,0.45)] overflow-hidden mt-[50px] rounded transform transition-all duration-1000 ease-out hover:scale-105 hover:-translate-y-2"
+        />
+
+          <img
+          src="./car-removebg-preview.png"
+          alt="hero"
+          class="lg:w-2/8 md:w-3/6 w-5/6 object-cover object-center shadow-[0_10px_20px_-10px_rgba(252,63,49,0.45)] overflow-hidden mt-[50px] rounded transform transition-all duration-1000 ease-out hover:scale-105 hover:-translate-y-2"
+        />
+
+          <img
+          src="./h1-removebg-preview.png"
+          alt="hero"
+          class="lg:w-2/8 md:w-3/6 w-5/6 object-cover object-center shadow-[0_10px_20px_-10px_rgba(252,63,49,0.45)] overflow-hidden mt-[50px] rounded transform transition-all duration-1000 ease-out hover:scale-105 hover:-translate-y-2"
+        />
+
+        </div>
+
+        <!-- icon  -->
+
+        <section class="text-gray-600 body-font mt-[50px]">
+          <div class="container px-5 pt-4 mx-auto">
+            <div
+              class="flex flex-wrap m-4 text-center gap-[10px] justify-center"
+            >
+              <!-- Card 1 -->
+              <div class="p-4">
+                <div
+                  class="border-2 border-gray-200 px-4 py-6 rounded-lg w-[250px]"
+                >
+                  <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="text-red-500 w-12 h-12 mb-3 inline-block"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M8 17l4 4 4-4m-4-5v9"></path>
+                    <path
+                      d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"
+                    ></path>
+                  </svg>
+                  <h2 class="title-font font-medium text-3xl text-gray-900">
+                    2.7K
+                  </h2>
+                  <p class="leading-relaxed">Downloads</p>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="p-4">
+                <div
+                  class="border-2 border-gray-200 px-4 py-6 rounded-lg w-[250px]"
+                >
+                  <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="text-red-500 w-12 h-12 mb-3 inline-block"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path
+                      d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"
+                    ></path>
+                  </svg>
+                  <h2 class="title-font font-medium text-3xl text-gray-900">
+                    1.3K
+                  </h2>
+                  <p class="leading-relaxed">Users</p>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="p-4">
+                <div
+                  class="border-2 border-gray-200 px-4 py-6 rounded-lg w-[250px]"
+                >
+                  <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="text-red-500 w-12 h-12 mb-3 inline-block"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 18v-6a9 9 0 0118 0v6"></path>
+                    <path
+                      d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"
+                    ></path>
+                  </svg>
+                  <h2 class="title-font font-medium text-3xl text-white">74</h2>
+                  <p class="leading-relaxed">Files</p>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="p-4">
+                <div
+                  class="border-2 border-gray-200 px-4 py-6 rounded-lg w-[250px]"
+                >
+                  <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="text-red-500 w-12 h-12 mb-3 inline-block"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                    ></path>
+                  </svg>
+                  <h2 class="title-font font-medium text-3xl text-white">46</h2>
+                  <p class="leading-relaxed">Places</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- buttons -->
+
+        <div class="text-center lg:w-2/3 w-full mt-[30px]">
+          <div class="flex justify-center gap-4">
+            <button
+              class="inline-flex text-white bg-red-500 cursor-pointer border-0 py-2 px-6 focus:outline-none rounded text-lg transform transition-all duration-300 hover:bg-red-400 hover:scale-105 hover:-translate-y-1"
+            >
+              Get started
+            </button>
+            <button
+              class="inline-flex text-gray-700 bg-gray-100 border-0 py-2 px-6 focus:outline-none rounded text-lg transform transition-all duration-300 hover:bg-gray-200 hover:scale-105 hover:-translate-y-1"
+            >
+              Explore
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- card -->
+    <section class="text-white body-font overflow-hidden">
+      <div class="container px-5 py-4 mx-auto lg:py-20">
+        <div class="lg:w-4/5 mx-auto flex flex-wrap">
+          <img
+            alt="ecommerce"
+            src="./inside car.jpg"
+            class="lg:w-1/2 w-full lg:h-auto h-24 object-cover object-center shadow-[0_10px_20px_-5px_rgba(252,63,49,0.45)] overflow-hidden rounded transform transition-all duration-700 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-xl"
+          />
+
+          <div class="lg:w-1/2 w-full lg:pl-10 lg:py-6 mt-6 lg:mt-0">
+            <h2 class="text-sm title-font text-white tracking-widest">
+              BRAND NAME
+            </h2>
+            <h1 class="text-whitetext-3xl title-font font-medium mb-1">
+              The Catcher in the Rye
+            </h1>
+            <div class="flex mb-4">
+              <span class="flex items-center">
+                <svg
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  class="w-4 h-4 text-red-500"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                  ></path>
+                </svg>
+                <svg
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  class="w-4 h-4 text-red-500"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                  ></path>
+                </svg>
+                <svg
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  class="w-4 h-4 text-red-500"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                  ></path>
+                </svg>
+                <svg
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  class="w-4 h-4 text-red-500"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                  ></path>
+                </svg>
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  class="w-4 h-4 text-red-500"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                  ></path>
+                </svg>
+                <span class="text-gray-400 ml-3">4 Reviews</span>
+              </span>
+              <span
+                class="flex ml-3 pl-3 py-2 border-l-2 border-gray-200 space-x-2s"
+              >
+                <a class="text-gray-500">
+                  <svg
+                    fill="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="w-5 h-5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+                    ></path>
+                  </svg>
+                </a>
+                <a class="text-gray-500">
+                  <svg
+                    fill="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="w-5 h-5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"
+                    ></path>
+                  </svg>
+                </a>
+                <a class="text-gray-500">
+                  <svg
+                    fill="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="w-5 h-5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                    ></path>
+                  </svg>
+                </a>
+              </span>
+            </div>
+            <p class="leading-relaxed">
+              Fam locavore kickstarter distillery. Mixtape chillwave tumeric
+              sriracha taximy chia microdosing tilde DIY. XOXO fam indxgo
+              juiceramps cornhole raw denim forage brooklyn. Everyday carry +1
+              seitan poutine tumeric. Gastropub blue bottle austin listicle
+              pour-over, neutra jean shorts keytar banjo tattooed umami
+              cardigan.
+            </p>
+            <div
+              class="flex mt-6 items-center pb-5 border-b-2 border-gray-100 mb-5"
+            >
+              <div class="flex">
+                <span class="mr-3">Color</span>
+                <button
+                  class="border-2 border-gray-300 rounded-full w-6 h-6 focus:outline-none"
+                ></button>
+                <button
+                  class="border-2 border-gray-300 ml-1 bg-gray-700 rounded-full w-6 h-6 focus:outline-none"
+                ></button>
+                <button
+                  class="border-2 border-gray-300 ml-1 bg-red-500 rounded-full w-6 h-6 focus:outline-none"
+                ></button>
+              </div>
+              <div class="flex ml-6 items-center">
+                <span class="mr-3">Size</span>
+                <div class="relative">
+                  <select
+                    class="rounded border appearance-none border-gray-300 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 text-base pl-3 pr-10"
+                  >
+                    <option>SM</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                  </select>
+                  <span
+                    class="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center"
+                  >
+                    <svg
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      class="w-4 h-4"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M6 9l6 6 6-6"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="flex">
+              <span class="title-font font-medium text-2xl text-white"
+                >$58.00</span
+              >
+              <button
+                class="flex ml-auto text-white bg-red-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded hover:bg-red-400 hover:scale-105 hover:-translate-y-1"
+              >
+                Browse Inventory
+              </button>
+              <button
+                class="rounded-full w-10 h-10 bg-gray-200 p-0 border-0 inline-flex items-center justify-center text-gray-500 ml-4"
+              >
+                <svg
+                  fill="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- second cards -->
+    <section class="text-gray-600 body-font lg:ml-[100px]">
+      <div class="container px-4 py-24 mx-auto">
+        <div class="flex flex-wrap -m-4">
+          <div class="p-4 md:w-[30%]">
+            <div class="h-full overflow-hidden hover:cursor-pointer">
+              <img
+                class="lg:h-48 md:h-36 w-full object-cover object-center"
+                src="./card1.jpg"
+                alt="blog"
+              />
+              <div class="p-6">
+                <h2
+                  class="tracking-widest text-xs title-font font-medium text-white mb-1"
+                >
+                  DRIVING DYNAMICS
+                </h2>
+                <h1
+                  class="title-font text-lg font-medium text-white mb-3 hover:text-red-400 hover:underline"
+                >
+                  Maserati Levante
+                </h1>
+                <p class="leading-relaxed mb-3 text-gray-400">
+                  Unleash the power of the Maserati Levante with its
+                  turbocharged engine and precise handling, delivering a
+                  thrilling drive every time.
+                </p>
+                <div class="flex items-center flex-wrap">
+                  <a
+                    class="text-red-500 inline-flex items-center md:mb-2 lg:mb-0"
+                    >Learn More
+                    <svg
+                      class="w-4 h-4 ml-2"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5l7 7-7 7"></path>
+                    </svg>
+                  </a>
+                  <span
+                    class="text-gray-400 mr-3 inline-flex items-center lg:ml-auto md:ml-0 ml-auto leading-none text-sm pr-3 py-1 border-r-2 border-gray-200"
+                  >
+                    <svg
+                      class="w-4 h-4 mr-1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                      ></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    1.2K
+                  </span>
+                  <span
+                    class="text-gray-400 inline-flex items-center leading-none text-sm"
+                  >
+                    <svg
+                      class="w-4 h-4 mr-1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                      ></path>
+                    </svg>
+                    6
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 md:w-[30%]">
+            <div class="h-full overflow-hidden">
+              <img
+                class="lg:h-48 md:h-36 w-full object-cover object-center"
+                src="./card2.jpg"
+                alt="blog"
+              />
+              <div class="p-6">
+                <h2
+                  class="tracking-widest text-xs title-font font-medium text-white mb-1"
+                >
+                  LUXURY SUV
+                </h2>
+                <h1
+                  class="title-font text-lg font-medium text-white mb-3 hover:text-red-400 hover:underline"
+                >
+                  Maserati Levante
+                </h1>
+                <p class="leading-relaxed mb-3 text-gray-400">
+                  Experience the Maserati Levante: Italian craftsmanship,
+                  powerful performance, and luxurious interiors in a sleek SUV
+                  design.
+                </p>
+                <div class="flex items-center flex-wrap">
+                  <a
+                    class="text-red-500 inline-flex items-center md:mb-2 lg:mb-0"
+                    >Learn More
+                    <svg
+                      class="w-4 h-4 ml-2"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5l7 7-7 7"></path>
+                    </svg>
+                  </a>
+                  <span
+                    class="text-gray-400 mr-3 inline-flex items-center lg:ml-auto md:ml-0 ml-auto leading-none text-sm pr-3 py-1 border-r-2 border-gray-200"
+                  >
+                    <svg
+                      class="w-4 h-4 mr-1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                      ></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+
+                    1.2K
+                  </span>
+                  <span
+                    class="text-gray-400 inline-flex items-center leading-none text-sm"
+                  >
+                    <svg
+                      class="w-4 h-4 mr-1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                      ></path>
+                    </svg>
+                    8
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 md:w-[30%]">
+            <div class="h-full overflow-hidden">
+              <img
+                class="lg:h-48 md:h-36 w-full object-cover object-center"
+                src="./card3.jpg"
+                alt="blog"
+              />
+              <div class="p-6">
+                <h2
+                  class="tracking-widest text-xs title-font font-medium text-white mb-1"
+                >
+                  LUXURY & COMFORT
+                </h2>
+                <h1
+                  class="title-font text-lg font-medium text-white mb-3 hover:text-red-400 hover:underline"
+                >
+                  Maserati Levante
+                </h1>
+                <p class="leading-relaxed mb-3 text-gray-400">
+                  Step inside the Maserati Levante and experience exquisite
+                  leather interiors, advanced climate control, and spacious
+                  seating that redefines SUV luxury.
+                </p>
+                <div class="flex items-center flex-wrap">
+                  <a
+                    class="text-red-500 inline-flex items-center md:mb-2 lg:mb-0"
+                    >Learn More
+                    <svg
+                      class="w-4 h-4 ml-2"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5l7 7-7 7"></path>
+                    </svg>
+                  </a>
+                  <span
+                    class="text-gray-400 mr-3 inline-flex items-center lg:ml-auto md:ml-0 ml-auto leading-none text-sm pr-3 py-1 border-r-2 border-gray-200"
+                  >
+                    <svg
+                      class="w-4 h-4 mr-1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                      ></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    1.2k
+                  </span>
+                  <span
+                    class="text-gray-400 inline-flex items-center leading-none text-sm"
+                  >
+                    <svg
+                      class="w-4 h-4 mr-1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                      ></path>
+                    </svg>
+                    12
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- video -->
+
+    <video
+      id="autoVideo"
+      class="w-[85%] lg:w-[81%] h-auto lg:h-[400px] rounded-base ml-[25px] lg:ml-[120px] object-cover"
+      muted
+    >
+      <source src="../../video/car-video.mp4" type="video/mp4" />
+    </video>
+
+    <!-- video description -->
+    <div class="w-[85%] lg:w-[81%] ml-[25px] lg:ml-[120px] mt-6 mb-10">
+      <h1 class="text-2xl lg:text-4xl font-bold text-white mb-4">
+        Introducing the Ultimate Driving Experience
+      </h1>
+      <p class="text-base lg:text-lg text-gray-400 leading-relaxed">
+        Experience unmatched performance and luxury with our latest car model.
+        Engineered with precision, it offers a perfect blend of power, comfort,
+        and style. The advanced seat system ensures every drive is smooth and
+        enjoyable, while cutting-edge safety features keep you secure on the
+        road. Designed for enthusiasts who crave both elegance and performance,
+        this car sets a new standard in automotive excellence.
+      </p>
+    </div>
+
+    <!-- ms word car -->
+    <section class="text-gray-600 body-font">
+      <div
+        class="container mx-auto flex px-5 py-2 items-center justify-center flex-col lg:py-[50px]"
+      >
+        <h1
+          class="title-font sm:text-5xl text-2xl mb-4 font-medium text-white mt-[20px]"
+        >
+          Redefining the Joy of Driving
+        </h1>
+
+        <p class="text-white mt-12 px-12">
+          Step into a world where every drive feels effortless and exhilarating.
+          With innovative design, advanced technology, and unmatched comfort,
+          our vehicles transform ordinary journeys into extraordinary
+          experiences. Precision, safety, and luxury come together to create the
+          ultimate driving adventure.
+        </p>
+
+        <img
+          src="./wordcar.png"
+          alt="hero"
+          class="lg:w-1/2 md:w-2/6 w-5/6 object-cover object-center overflow-hidden mt-[50px] rounded transform transition-all duration-1000 ease-out hover:scale-105 hover:-translate-y-2"
+        />
+      </div>
+    </section>
+
+    <!-- slider heading -->
+
+    <h1 class="text-2xl lg:text-6xl font-bold text-white mb-4 text-center">
+      An extraordinary model range
+    </h1>
+    <!-- swiper slider -->
+    <div
+      class="swiper mySwiper w-full h-[550px] md:h-[600px] relative mt-[80px]"
+    >
+      <div class="swiper-wrapper">
+        <!-- Slide 1 -->
+        <div class="swiper-slide flex flex-col items-center">
+          <img
+            src="./sliderimg1.jpg"
+            class="w-full h-[400px] object-cover rounded-xl"
+          />
+          <div class="text-center mt-6">
+            <p class="text-gray-300 tracking-widest text-sm">630 CV</p>
+            <h1 class="text-3xl md:text-5xl font-bold text-white">
+              MCPURA Cielo
+            </h1>
+            <p class="text-gray-400 mt-2 text-sm md:text-base">
+              THE SKY, ON COMMAND
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide flex flex-col items-center">
+          <img
+            src="./sliderimg2.jpg"
+            class="w-full h-[400px] object-cover rounded-xl"
+          />
+          <div class="text-center mt-6">
+            <p class="text-gray-300 tracking-widest text-sm">620 CV</p>
+            <h1 class="text-3xl md:text-5xl font-bold text-white">Grecale</h1>
+            <p class="text-gray-400 mt-2 text-sm md:text-base">
+              Your World, Trident Driven
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide flex flex-col items-center">
+          <img
+            src="./sliderimg3.jpg"
+            class="w-full h-[400px] object-cover rounded-xl"
+          />
+          <div class="text-center mt-6">
+            <p class="text-gray-300 tracking-widest text-sm">761 CV</p>
+            <h1 class="text-3xl md:text-5xl font-bold text-white">
+              GranCabrio
+            </h1>
+            <p class="text-gray-400 mt-2 text-sm md:text-base">
+              open-air Grand Touring
+            </p>
+          </div>
+        </div>
+
+        <!-- slide 4 -->
+        <!-- Slide 1 -->
+        <div class="swiper-slide flex flex-col items-center">
+          <img
+            src="./sliderimg4.jpg"
+            class="w-full h-[400px] object-cover rounded-xl"
+          />
+          <div class="text-center mt-6">
+            <p class="text-gray-300 tracking-widest text-sm">640 CV</p>
+            <h1 class="text-3xl md:text-5xl font-bold text-white">
+              GT2 Stradale
+            </h1>
+            <p class="text-gray-400 mt-2 text-sm md:text-base">
+              Road-legal, barely
+            </p>
+          </div>
+        </div>
+
+        <!-- slide 5 -->
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide flex flex-col items-center">
+          <img
+            src="./sliderimg5.jpg"
+            class="w-full h-[400px] object-cover rounded-xl"
+          />
+          <div class="text-center mt-6">
+            <p class="text-gray-300 tracking-widest text-sm">750 CV</p>
+            <h1 class="text-3xl md:text-5xl font-bold text-white">MCXtrema</h1>
+            <p class="text-gray-400 mt-2 text-sm md:text-base">
+              Racing is life
+            </p>
+          </div>
+        </div>
+
+        <!-- slide 6 -->
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide flex flex-col items-center">
+          <img
+            src="./sliderimg6.jpg"
+            class="w-full h-[400px] object-cover rounded-xl"
+          />
+          <div class="text-center mt-6">
+            <p class="text-gray-300 tracking-widest text-sm">761 CV</p>
+            <h1 class="text-3xl md:text-5xl font-bold text-white">
+              GranTurismo
+            </h1>
+            <p class="text-gray-400 mt-2 text-sm md:text-base">
+              The essence of driving Italian
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- image full width -->
+    <h1 class=" text-2xl mt-10 lg:text-5xl bold text-white text-center lg:mt-[40px]">
+      Perfect balance for extreme performances
+    </h1>
+    <p class="text-lg mt-2 text-gray-300 text-center mt-8">
+      Feel the thrill of precision engineering and unstoppable power as the
+      Maserati Levante
+    </p>
+
+    <div class="relative w-full lg:h-[400px] mt-12">
+      <!-- Video -->
+      <video
+        id="autoVideo1"
+        class="w-full h-full object-cover rounded-base"
+        muted
+        autoplay
+        loop
+        playsinline
+      >
+        <source src="../../video/car2.mp4.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Speed Overlay -->
+      <div class="absolute top-5 left-5 text-white">
+        <h1 id="speedH1" class="text-4xl font-bold">Speed: 0 km/h</h1>
+        <p class="text-lg mt-1">Experience unmatched luxury and performance</p>
+      </div>
+    </div>
+
+    <!-- footer -->
+
+    <footer class="body-font bg-[#0d0907]">
+      <div
+        class="container px-5 py-24 mx-auto flex md:items-center lg:items-start md:flex-row md:flex-nowrap flex-wrap flex-col"
+      >
+        <div
+          class="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left md:mt-0 mt-10"
+        >
+          <a
+            class="flex title-font font-medium items-center md:justify-start justify-center text-gray-900"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              class="w-10 h-10 text-white p-2 bg-red-500 rounded-full"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+              ></path>
+            </svg>
+            <span class="ml-3 text-xl text-white">Meserati Levante</span>
+          </a>
+          <p class="mt-2 text-sm text-gray-300">
+            Air plant banjo lyft occupy retro adaptogen indego
+          </p>
+        </div>
+        <div
+          class="flex-grow flex flex-wrap md:pr-20 -mb-10 md:text-left text-center order-first"
+        >
+          <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+            <h2
+              class="title-font font-medium text-white tracking-widest text-sm mb-3"
+            >
+              CATEGORIES
+            </h2>
+            <nav class="list-none mb-10">
+              <li><a class="text-gray-300 hover:text-red-500">SUV</a></li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500">Luxury Coupe</a>
+              </li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500">Sports Car</a>
+              </li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500"
+                  >Hybrid / Electric</a
+                >
+              </li>
+            </nav>
+          </div>
+
+          <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+            <h2
+              class="title-font font-medium text-white tracking-widest text-sm mb-3"
+            >
+              MODELS
+            </h2>
+            <nav class="list-none mb-10">
+              <li><a class="text-gray-300 hover:text-red-500">Levante</a></li>
+              <li><a class="text-gray-300 hover:text-red-500">Ghibli</a></li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500">Quattroporte</a>
+              </li>
+              <li><a class="text-gray-300 hover:text-red-500">MC20</a></li>
+            </nav>
+          </div>
+
+          <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+            <h2
+              class="title-font font-medium text-white tracking-widest text-sm mb-3"
+            >
+              LUXURY
+            </h2>
+            <nav class="list-none mb-10">
+              <li>
+                <a class="text-gray-300 hover:text-red-500">Interior Leather</a>
+              </li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500"
+                  >Premium Sound System</a
+                >
+              </li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500">Custom Colors</a>
+              </li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500">Advanced Safety</a>
+              </li>
+            </nav>
+          </div>
+
+          <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+            <h2
+              class="title-font font-medium text-white tracking-widest text-sm mb-3"
+            >
+              QUICK FIND
+            </h2>
+            <nav class="list-none mb-10">
+              <li>
+                <a class="text-gray-300 hover:text-red-500">Find a Dealer</a>
+              </li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500"
+                  >Book a Test Drive</a
+                >
+              </li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500"
+                  >Request a Brochure</a
+                >
+              </li>
+              <li>
+                <a class="text-gray-300 hover:text-red-500"
+                  >Financing Options</a
+                >
+              </li>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <!-- last footer div -->
+      <div class="bg-gray-100">
+        <div
+          class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row"
+        >
+          <p class="text-gray-800 text-sm text-center sm:text-left">
+            © 2020 Tailblocks —
+            <a
+              href="https://twitter.com/knyttneve"
+              rel="noopener noreferrer"
+              class="text-gray-600 ml-1"
+              target="_blank"
+              >@knyttneve</a
+            >
+          </p>
+          <span
+            class="inline-flex sm:ml-auto sm:mt-0 mt-2 justify-center sm:justify-start"
+          >
+            <a class="text-gray-800">
+              <svg
+                fill="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+                ></path>
+              </svg>
+            </a>
+            <a class="ml-3 text-gray-800">
+              <svg
+                fill="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"
+                ></path>
+              </svg>
+            </a>
+            <a class="ml-3 text-gray-800">
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path
+                  d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"
+                ></path>
+              </svg>
+            </a>
+            <a class="ml-3 text-gray-800">
+              <svg
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="0"
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke="none"
+                  d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
+                ></path>
+                <circle cx="4" cy="4" r="2" stroke="none"></circle>
+              </svg>
+            </a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
