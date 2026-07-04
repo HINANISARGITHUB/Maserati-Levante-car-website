@@ -13,6 +13,8 @@
 
 //   observer.observe(video);
 
+// video
+
 const video = document.getElementById("autoVideo");
 
 // Har 5 second check karen ki video chal rahi hai
